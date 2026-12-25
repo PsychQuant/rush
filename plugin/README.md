@@ -12,7 +12,7 @@ Claude Code plugin wrapping the `rush` Swift MCP server.
 /plugin install rush@rush
 ```
 
-The wrapper auto-downloads the signed + notarized `Rush` binary from the corresponding GitHub Release on first MCP spawn (atomic swap, sha256-verifiable).
+The wrapper auto-downloads the signed + notarized `Rush` binary from the corresponding GitHub Release on first MCP spawn (atomic swap). It installs a download only when it matches the release's `Rush.sha256`; otherwise it keeps the binary you had, or stops with an error, and tries again on the next start.
 
 ## Setup (one-time, ~3 min)
 

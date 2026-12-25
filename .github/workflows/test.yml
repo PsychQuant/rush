@@ -50,11 +50,12 @@ jobs:
           # leaks through (it shouldn't, but defense in depth).
           NSUnbufferedIO: "YES"
 
-  # Lints the plugin shell scripts and runs the session-start hook behavior
-  # test. Runs on ubuntu (shellcheck pre-installed, fast) — the scripts are
-  # OS-agnostic for linting, and the behavior test only asserts the
+  # Lints the plugin shell scripts and runs the session-start hook and
+  # rush-wrapper behavior tests. Runs on ubuntu (shellcheck pre-installed, fast)
+  # — the scripts are OS-agnostic for linting. The hook test only asserts the
   # binary-presence banner, which is emitted before the macOS-only `security`
-  # call, so it passes regardless of platform.
+  # call, and the wrapper test uses a stand-in curl and program, so both pass
+  # regardless of platform.
   shell:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -67,3 +68,6 @@ jobs:
 
       - name: session-start hook behavior test
         run: bash plugin/tests/test-session-start.sh
+
+      - name: rush-wrapper download test
+        run: bash plugin/tests/test-rush-wrapper.sh
