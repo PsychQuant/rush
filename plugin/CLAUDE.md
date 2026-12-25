@@ -103,7 +103,7 @@ Triggered when there's a new binary release (new tools, bug fixes, or schema cha
    - `make release-signed` (universal build → Developer ID sign → Apple notarize → pack .mcpb; ~2-10 min)
    - `git tag vX.Y.Z && git push --tags`
    - `gh release create vX.Y.Z mcpb/server/Rush mcpb/server/Rush.sha256 mcpb/rush-X.Y.Z.mcpb mcpb/rush-X.Y.Z.mcpb.sha256 --repo PsychQuant/rush --title "vX.Y.Z — …" --notes-file <notes>`
-   - **Critical**: include the **raw `Rush` binary** as a release asset, not just the `.mcpb`. The wrapper greps `browser_download_url` looking for `/Rush"` — without the raw binary asset, auto-download fails (the .mcpb is a Claude Desktop bundle, not what the wrapper consumes)
+   - **Critical**: include the **raw `Rush` binary** as a release asset, not just the `.mcpb`. The wrapper greps `browser_download_url` looking for `/Rush"` — without the raw binary asset, auto-download fails (the .mcpb is a Claude Desktop bundle, not what the wrapper consumes). Include **`Rush.sha256`** too — the wrapper refuses to install a `Rush` it cannot check against it (#13)
 
 2. **Marketplace repo** `PsychQuant/psychquant-claude-plugins`
    - Bump **both** `version` and `binaryVersion` in `plugins/rush/.claude-plugin/plugin.json` to `X.Y.Z` (a binary release moves both in lockstep)

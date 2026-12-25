@@ -6,6 +6,9 @@
 # - Compares against ~/bin/.Rush.version sidecar
 # - Re-downloads when plugin updated but binary stale
 # - Atomic file swap (.tmp + mv) so partial downloads never break things
+# - Installs a download only when it matches the release's Rush.sha256, and
+#   writes the sidecar only after that, so a failed download is retried on the
+#   next start (#13)
 # - Falls back to releases/latest if plugin.json unreadable or pinned tag missing
 #
 # Unlike che-ical-mcp this binary has no TCC requirement (TDX is plain HTTPS);
@@ -83,17 +86,37 @@ if $NEED_DOWNLOAD; then
             exit 1
         fi
     else
-        if curl -sL --max-time 300 "$URL" -o "${BINARY}.tmp" 2>/dev/null; then
-            chmod +x "${BINARY}.tmp"
-            mv "${BINARY}.tmp" "$BINARY"
+        # One temp file per process: two sessions starting at once must not write
+        # into each other's download. Anything older than 10 minutes was left by a
+        # killed run (a download gives up after 5).
+        find "$INSTALL_DIR/" -maxdepth 1 -type f -name "${BINARY_NAME}.tmp*" -mmin +10 -delete 2>/dev/null
+        TMP_FILE="${BINARY}.tmp.$$"
+        FAILURE=""
+
+        # -f: without it curl saves an HTTP error page and still exits 0.
+        if ! curl -fsSL --max-time 300 "$URL" -o "$TMP_FILE" 2>/dev/null; then
+            FAILURE="download failed"
+        else
+            EXPECTED_SHA=$(curl -fsSL --max-time 30 "${URL}.sha256" 2>/dev/null | awk 'NR == 1 { print $1 }')
+            ACTUAL_SHA=$(shasum -a 256 < "$TMP_FILE" | awk '{ print $1 }')
+            if ! [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{64}$ ]]; then
+                FAILURE="could not get the checksum ${URL}.sha256"
+            elif [[ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]]; then
+                FAILURE="the downloaded file does not match ${URL}.sha256"
+            elif ! { chmod +x "$TMP_FILE" && mv "$TMP_FILE" "$BINARY"; }; then
+                FAILURE="could not write $BINARY"
+            fi
+        fi
+
+        if [[ -z "$FAILURE" ]]; then
             echo "${DESIRED_VERSION:-unknown}" > "$VERSION_FILE"
             echo "$BINARY_NAME: installed v${DESIRED_VERSION:-latest}" >&2
         else
-            rm -f "${BINARY}.tmp" 2>/dev/null
+            rm -f "$TMP_FILE" 2>/dev/null
             if [[ -x "$BINARY" ]]; then
-                echo "$BINARY_NAME: WARNING — download failed, keeping existing binary" >&2
+                echo "$BINARY_NAME: WARNING — $FAILURE, keeping existing binary" >&2
             else
-                echo "$BINARY_NAME: ERROR — download failed" >&2
+                echo "$BINARY_NAME: ERROR — $FAILURE" >&2
                 exit 1
             fi
         fi
