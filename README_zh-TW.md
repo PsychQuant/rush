@@ -2,7 +2,7 @@
 
 提供臺灣即時交通查詢的 MCP server，資料來源為 [TDX 運輸資料流通服務](https://tdx.transportdata.tw/)。
 
-[English README](README.md) · [Design spec](docs/superpowers/specs/2026-05-20-rush-design.md) · [v0.2 backlog](docs/v0.2-backlog.md)
+[English README](README.md) · [Design spec](docs/superpowers/specs/2026-05-20-che-transport-mcp-design.md) · [v0.2 backlog](docs/v0.2-backlog.md)
 
 ## 狀態
 
@@ -91,7 +91,7 @@ TDX 帳號免費註冊：<https://tdx.transportdata.tw/register>
 - **Empty ≠ error**：空結果是合法回傳，錯誤保留給系統層（auth/network/rate limit）
 - **統一 registry**：每個交通模式 append 進 `ToolRegistry`，`Server.swift` 安裝一個 `ListTools` 與一個 `CallTool` handler delegate 到 registry。新增模式只需一個 `Tools/` 檔、一個 `Models/` 檔、一行 `register()`
 
-完整架構見 [design spec](docs/superpowers/specs/2026-05-20-rush-design.md)。
+完整架構見 [design spec](docs/superpowers/specs/2026-05-20-che-transport-mcp-design.md)。
 
 ## License
 

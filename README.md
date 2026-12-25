@@ -2,7 +2,7 @@
 
 A Model Context Protocol server providing real-time Taiwan transport queries via [TDX](https://tdx.transportdata.tw/).
 
-[繁體中文 README](README_zh-TW.md) · [Design spec](docs/superpowers/specs/2026-05-20-rush-design.md) · [v0.2 backlog](docs/v0.2-backlog.md)
+[繁體中文 README](README_zh-TW.md) · [Design spec](docs/superpowers/specs/2026-05-20-che-transport-mcp-design.md) · [v0.2 backlog](docs/v0.2-backlog.md)
 
 ## Status
 
@@ -91,7 +91,7 @@ City is **required** for all Bus tools — 22 BusCity codes (`Taipei`, `NewTaipe
 - **Empty ≠ error**: empty result sets return normally; errors are system-level only.
 - **Unified registry**: each transport mode appends tools into `ToolRegistry`; `Server.swift` installs one `ListTools` and one `CallTool` handler delegating to it. Adding a new mode is one `Tools/` file + one `Models/` file + one `register()` line.
 
-See [design spec](docs/superpowers/specs/2026-05-20-rush-design.md) for full architecture.
+See [design spec](docs/superpowers/specs/2026-05-20-che-transport-mcp-design.md) for full architecture.
 
 ## License
 

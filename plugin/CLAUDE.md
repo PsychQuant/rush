@@ -92,9 +92,9 @@ This split exists because the wrapper downloads the binary release tagged `v$bin
 
 ### Full upgrade chain (binary + plugin)
 
-Triggered when there's a new binary release (new tools, bug fixes, or schema changes in the underlying Swift MCP). Three repos are touched in order:
+Triggered when there's a new binary release (new tools, bug fixes, or schema changes in the underlying Swift MCP). The binary source, the plugin shell and the marketplace catalog all live in this repository (`PsychQuant/rush`). Work in this order:
 
-1. **Source repo** `PsychQuant/rush`
+1. **Binary release**
    - Bump `Sources/Rush/Version.swift` (`AppVersion.version = "X.Y.Z"`)
    - Bump `mcpb/manifest.json` version to match (build-mcpb.sh enforces parity)
    - Move CHANGELOG `[Unreleased]` content under `[X.Y.Z] — YYYY-MM-DD`
@@ -105,9 +105,9 @@ Triggered when there's a new binary release (new tools, bug fixes, or schema cha
    - `gh release create vX.Y.Z mcpb/server/Rush mcpb/server/Rush.sha256 mcpb/rush-X.Y.Z.mcpb mcpb/rush-X.Y.Z.mcpb.sha256 --repo PsychQuant/rush --title "vX.Y.Z — …" --notes-file <notes>`
    - **Critical**: include the **raw `Rush` binary** as a release asset, not just the `.mcpb`. The wrapper greps `browser_download_url` looking for `/Rush"` — without the raw binary asset, auto-download fails (the .mcpb is a Claude Desktop bundle, not what the wrapper consumes)
 
-2. **Marketplace repo** `PsychQuant/psychquant-claude-plugins`
-   - Bump **both** `version` and `binaryVersion` in `plugins/rush/.claude-plugin/plugin.json` to `X.Y.Z` (a binary release moves both in lockstep)
-   - Bump matching `version` in `.claude-plugin/marketplace.json`
+2. **Plugin shell** — only after the `vX.Y.Z` release from step 1 is published
+   - Bump **both** `version` and `binaryVersion` in `plugin/.claude-plugin/plugin.json` to `X.Y.Z` (a binary release moves both in lockstep)
+   - `.claude-plugin/marketplace.json` has no `version` to bump — its entry points at `./plugin`, and the version comes from `plugin.json`
    - Optionally refresh the description / keywords if the surface area changed
    - The fastest path: `/plugin-tools:plugin-update rush` — it bumps + commits + pushes + runs `claude plugin marketplace update` + `claude plugin update` automatically
 
@@ -121,8 +121,7 @@ Triggered when there's a new binary release (new tools, bug fixes, or schema cha
 
 If you only touched skills / hooks / wrapper / CLAUDE.md / README (no binary code change), skip Step 1 entirely:
 
-- Bump only `version` in `plugin.json` (leave `binaryVersion` pinned to the current binary release)
-- Bump the matching entry in `marketplace.json`
+- Bump only `version` in `plugin/.claude-plugin/plugin.json` (leave `binaryVersion` pinned to the current binary release)
 - `/plugin-tools:plugin-update rush`
 
 Because the wrapper reads `binaryVersion` (not `version`), a shell-only `version` bump will NOT trigger a spurious binary re-download. Convention: shell-only bumps keep the binary's major.minor and add a patch — e.g. binary `binaryVersion: 0.2.0`, shell `version: 0.2.1`.
@@ -131,5 +130,5 @@ Because the wrapper reads `binaryVersion` (not `version`), a shell-only `version
 
 - Source repo: <https://github.com/PsychQuant/rush>
 - TDX register: <https://tdx.transportdata.tw/register>
-- Design spec (in source repo): `docs/superpowers/specs/2026-05-20-rush-design.md`
+- Design spec (in source repo): `docs/superpowers/specs/2026-05-20-che-transport-mcp-design.md`
 - NSQL discipline reference: <https://github.com/kiki830621/NSQL>
