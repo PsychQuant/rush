@@ -1,6 +1,6 @@
 // Tests/RushTests/RailBusLiveTests.swift
 import XCTest
-import MCP
+import CheMCPKit
 @testable import Rush
 
 /// Opt-in live check for `rail_bus_route` against the real TDX API (#rail-bus-routing).

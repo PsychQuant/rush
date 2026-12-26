@@ -1,6 +1,6 @@
 // Tests/RushTests/RailToolsTests.swift
 import XCTest
-import MCP
+import CheMCPKit
 @testable import Rush
 
 final class RailToolsTests: XCTestCase {

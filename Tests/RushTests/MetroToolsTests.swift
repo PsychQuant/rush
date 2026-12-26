@@ -1,6 +1,6 @@
 // Tests/RushTests/MetroToolsTests.swift
 import XCTest
-import MCP
+import CheMCPKit
 @testable import Rush
 
 /// Tests for `metro_find_route`: the HTTP-mocked executor (direct = 0-transfer,

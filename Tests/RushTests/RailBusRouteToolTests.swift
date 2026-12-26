@@ -1,6 +1,6 @@
 // Tests/RushTests/RailBusRouteToolTests.swift
 import XCTest
-import MCP
+import CheMCPKit
 @testable import Rush
 
 /// Executor tests for `rail_bus_route` (Stage 3b, #rail-bus-routing). Inline FIFO

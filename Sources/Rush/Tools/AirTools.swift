@@ -1,6 +1,6 @@
 // Sources/Rush/Tools/AirTools.swift
 import Foundation
-import MCP
+import CheMCPKit
 
 enum AirTools {
     static func defineTools() -> [Tool] {
@@ -80,11 +80,11 @@ enum AirTools {
             case "air_status_flights":
                 return try await executeFindFlights(arguments: arguments, client: client, cache: cache, live: true)
             default:
-                return CallTool.Result(content: [.text(text: "Unknown air tool: \(name)", annotations: nil, _meta: nil)], isError: true)
+                return CallTool.Result(content: [.text("Unknown air tool: \(name)")], isError: true)
             }
         } catch {
             return CallTool.Result(
-                content: [.text(text: "Error in \(name): \(error.localizedDescription)", annotations: nil, _meta: nil)],
+                content: [.text("Error in \(name): \(error.localizedDescription)")],
                 isError: true
             )
         }

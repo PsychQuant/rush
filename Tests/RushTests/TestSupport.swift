@@ -1,5 +1,5 @@
 import Foundation
-import MCP
+import CheMCPKit
 @testable import Rush
 
 /// Shared helpers for executor + HTTP tests that drive a mocked TDXClient.
