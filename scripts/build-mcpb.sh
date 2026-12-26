@@ -45,7 +45,8 @@ fi
 # Step 1: build universal binary (arm64 + x86_64).
 echo "→ Building universal binary"
 swift build -c release --arch arm64 --arch x86_64
-BUILT_BINARY="$REPO_ROOT/.build/apple/Products/Release/$BINARY_NAME"
+# Swift 6.4 builds into another folder than the versions before, so SwiftPM is asked where it is.
+BUILT_BINARY="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/$BINARY_NAME"
 if [[ ! -f "$BUILT_BINARY" ]]; then
     echo "✗ Built binary not found at $BUILT_BINARY" >&2
     exit 1
