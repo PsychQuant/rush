@@ -43,6 +43,10 @@ if [[ -f "$PLUGIN_JSON" ]]; then
     fi
 fi
 
+# 2.0.0 and later need macOS 15; 1.0.0 is the last version for older systems.
+OS_MAJOR=$(sw_vers -productVersion 2>/dev/null | cut -d. -f1 || true)
+if [[ "$OS_MAJOR" =~ ^[0-9]+$ ]] && (( OS_MAJOR < 15 )); then DESIRED_VERSION="1.0.0"; fi
+
 # Read currently installed version from sidecar (empty string if file missing/unreadable).
 INSTALLED_VERSION=""
 [[ -f "$VERSION_FILE" ]] && INSTALLED_VERSION=$(tr -d '[:space:]' < "$VERSION_FILE" 2>/dev/null || true)

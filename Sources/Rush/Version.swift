@@ -2,7 +2,7 @@
 import Foundation
 
 enum AppVersion {
-    static let version = "1.0.0"
+    static let version = "2.0.0"
     static let versionString = "Rush \(version)"
     static let helpMessage = """
     \(versionString)
