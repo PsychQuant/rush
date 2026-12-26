@@ -1,12 +1,12 @@
 // Sources/Rush/ToolRegistry.swift
 import Foundation
-import MCP
+import CheMCPKit
 
 /// Aggregates MCP `Tool` definitions and per-name dispatch handlers across
 /// transport-mode modules (Rail / Bus / Bike / Air / Traffic / Parking).
 ///
-/// The MCP swift-sdk allows only **one** `withMethodHandler(ListTools.self)` and
-/// **one** `withMethodHandler(CallTool.self)` per `Server`; later calls overwrite
+/// The MCP swift-sdk allows only **one** `setHandler(for: ListTools.self)` and
+/// **one** `setHandler(for: CallTool.self)` per `Server`; later calls overwrite
 /// earlier ones. So each mode module appends into a shared `ToolRegistry`, and
 /// `Server.swift` installs the two handlers exactly once — both delegating to
 /// this actor.
@@ -36,7 +36,7 @@ actor ToolRegistry {
             return await handler(arguments)
         }
         return CallTool.Result(
-            content: [.text(text: "Unknown tool: \(name)", annotations: nil, _meta: nil)],
+            content: [.text("Unknown tool: \(name)")],
             isError: true
         )
     }

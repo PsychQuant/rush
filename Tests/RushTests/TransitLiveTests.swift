@@ -1,6 +1,6 @@
 // Tests/RushTests/TransitLiveTests.swift
 import XCTest
-import MCP
+import CheMCPKit
 @testable import Rush
 
 /// Opt-in live check for `transit_route` against the real TDX API (#multimodal-routing).
