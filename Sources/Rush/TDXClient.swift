@@ -48,12 +48,12 @@ actor TDXClient {
     /// `credentialProvider` to skip keychain access, and `retryDelayNanoseconds`
     /// to keep the 429-retry test from blocking for a real second.
     private let session: URLSession
-    private let credentialProvider: () throws -> (clientId: String, clientSecret: String)
+    private let credentialProvider: @Sendable () throws -> (clientId: String, clientSecret: String)
     private let retryDelayNanoseconds: UInt64
 
     init(
         session: URLSession = .shared,
-        credentialProvider: @escaping () throws -> (clientId: String, clientSecret: String) = TDXClient.defaultCredentialProvider,
+        credentialProvider: @escaping @Sendable () throws -> (clientId: String, clientSecret: String) = TDXClient.defaultCredentialProvider,
         retryDelayNanoseconds: UInt64 = 1_000_000_000
     ) {
         self.session = session
