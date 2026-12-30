@@ -1,6 +1,6 @@
 // Sources/Rush/Tools/BikeTools.swift
 import Foundation
-import MCP
+import CheMCPKit
 
 enum BikeTools {
     // MARK: - Tool definitions
@@ -106,11 +106,11 @@ enum BikeTools {
             case "bike_status_station":
                 return try await executeStatusStation(arguments: arguments, client: client, cache: cache)
             default:
-                return CallTool.Result(content: [.text(text: "Unknown bike tool: \(name)", annotations: nil, _meta: nil)], isError: true)
+                return CallTool.Result(content: [.text("Unknown bike tool: \(name)")], isError: true)
             }
         } catch {
             return CallTool.Result(
-                content: [.text(text: "Error in \(name): \(error.localizedDescription)", annotations: nil, _meta: nil)],
+                content: [.text("Error in \(name): \(error.localizedDescription)")],
                 isError: true
             )
         }

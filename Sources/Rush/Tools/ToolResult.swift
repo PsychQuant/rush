@@ -1,6 +1,6 @@
 // Sources/Rush/Tools/ToolResult.swift
 import Foundation
-import MCP
+import CheMCPKit
 
 /// Single serialization point for every tool's JSON response.
 ///
@@ -16,6 +16,6 @@ enum ToolResult {
     static func json(_ obj: [String: Any]) -> CallTool.Result {
         let data = (try? JSONSerialization.data(withJSONObject: JSONSanitize.clean(obj))) ?? Data("{}".utf8)
         let text = String(data: data, encoding: .utf8) ?? "{}"
-        return CallTool.Result(content: [.text(text: text, annotations: nil, _meta: nil)])
+        return CallTool.Result(content: [.text(text)])
     }
 }

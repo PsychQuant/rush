@@ -1,5 +1,5 @@
 import XCTest
-import MCP
+import CheMCPKit
 @testable import Rush
 
 /// Executor-level tests for Rail + Bus tools. These drive the real dispatch

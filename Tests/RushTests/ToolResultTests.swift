@@ -1,6 +1,6 @@
 // Tests/RushTests/ToolResultTests.swift
 import XCTest
-import MCP
+import CheMCPKit
 @testable import Rush
 
 /// Direct coverage for the shared `ToolResult.json(_:)` serialization helper (#3).

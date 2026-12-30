@@ -61,7 +61,7 @@ Plugin shell changes (skills, wrapper, hooks):
 /plugin-tools:plugin-update rush
 ```
 
-Binary upgrade — bump `version` in `.claude-plugin/plugin.json`; wrapper detects drift via the `~/bin/.Rush.version` sidecar and re-downloads on next spawn.
+Binary upgrade — once the new GitHub Release is published, bump **both** `binaryVersion` and `version` in `.claude-plugin/plugin.json`. The wrapper compares `binaryVersion` (not `version`) with the `~/bin/.Rush.version` sidecar and re-downloads on next spawn; bumping only `version` leaves users on the old binary. Full steps: [CLAUDE.md](./CLAUDE.md#full-upgrade-chain-binary--plugin).
 
 ## License
 

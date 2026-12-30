@@ -1,6 +1,6 @@
 // Tests/RushTests/BusRouteToolTests.swift
 import XCTest
-import MCP
+import CheMCPKit
 @testable import Rush
 
 /// Executor tests for `bus_route` (#bus-routing). Inline FIFO fixtures drive the
