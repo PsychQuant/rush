@@ -1,6 +1,6 @@
 // Sources/Rush/main.swift
 import Foundation
-import MCP
+import CheMCPKit
 
 if CommandLine.arguments.contains("--version") || CommandLine.arguments.contains("-v") {
     print(AppVersion.versionString)

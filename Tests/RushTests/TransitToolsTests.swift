@@ -1,6 +1,6 @@
 // Tests/RushTests/TransitToolsTests.swift
 import XCTest
-import MCP
+import CheMCPKit
 @testable import Rush
 
 /// Executor tests for `transit_route` (#multimodal-routing). Inline fixtures + the

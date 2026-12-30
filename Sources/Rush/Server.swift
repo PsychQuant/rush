@@ -1,9 +1,10 @@
 // Sources/Rush/Server.swift
 import Foundation
-import MCP
+import CheMCPKit
 
 enum TransportServer {
-    static func run() async {
+    /// Serves standard input and output until the input ends, and then ends the process.
+    static func run() async -> Never {
         let server = Server(
             name: "rush",
             version: AppVersion.version,
@@ -27,21 +28,13 @@ enum TransportServer {
         await ParkingTools.register(into: registry, client: client, cache: cache)
         await TransitTools.register(into: registry, client: client, cache: cache)
 
-        await server.withMethodHandler(ListTools.self) { _ in
+        await server.setHandler(for: ListTools.self) { _, _ in
             ListTools.Result(tools: await registry.allTools())
         }
-        await server.withMethodHandler(CallTool.self) { params in
+        await server.setHandler(for: CallTool.self) { params, _ in
             await registry.handleCall(name: params.name, arguments: params.arguments ?? [:])
         }
 
-        let transport = StdioTransport()
-        do {
-            try await server.start(transport: transport)
-            await server.waitUntilCompleted()
-        } catch {
-            let msg = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-            FileHandle.standardError.write(Data("Server error: \(msg)\n".utf8))
-            exit(1)
-        }
+        await StdioServer.run(server)
     }
 }

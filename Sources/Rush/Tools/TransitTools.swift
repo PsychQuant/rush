@@ -1,6 +1,6 @@
 // Sources/Rush/Tools/TransitTools.swift
 import Foundation
-import MCP
+import CheMCPKit
 
 /// `transit_route` — Stage 2 multi-modal TRA↔Taipei-Metro routing.
 ///
@@ -82,11 +82,11 @@ enum TransitTools {
             case "bus_rail_route":
                 return try await executeBusRailRoute(arguments: arguments, client: client, cache: cache)
             default:
-                return CallTool.Result(content: [.text(text: "Unknown tool: \(name)", annotations: nil, _meta: nil)], isError: true)
+                return CallTool.Result(content: [.text("Unknown tool: \(name)")], isError: true)
             }
         } catch {
             return CallTool.Result(
-                content: [.text(text: "Error in \(name): \(error.localizedDescription)", annotations: nil, _meta: nil)],
+                content: [.text("Error in \(name): \(error.localizedDescription)")],
                 isError: true)
         }
     }

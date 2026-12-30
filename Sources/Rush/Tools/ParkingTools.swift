@@ -1,6 +1,6 @@
 // Sources/Rush/Tools/ParkingTools.swift
 import Foundation
-import MCP
+import CheMCPKit
 
 enum ParkingTools {
     static func defineTools() -> [Tool] {
@@ -65,11 +65,11 @@ enum ParkingTools {
             case "parking_status":
                 return try await executeStatus(arguments: arguments, client: client, cache: cache)
             default:
-                return CallTool.Result(content: [.text(text: "Unknown parking tool: \(name)", annotations: nil, _meta: nil)], isError: true)
+                return CallTool.Result(content: [.text("Unknown parking tool: \(name)")], isError: true)
             }
         } catch {
             return CallTool.Result(
-                content: [.text(text: "Error in \(name): \(error.localizedDescription)", annotations: nil, _meta: nil)],
+                content: [.text("Error in \(name): \(error.localizedDescription)")],
                 isError: true
             )
         }

@@ -1,6 +1,6 @@
 // Sources/Rush/Tools/MetroTools.swift
 import Foundation
-import MCP
+import CheMCPKit
 
 /// `metro_find_route` — O/D routing within one metro system, covering both direct
 /// (single-line) and transfer (cross-line) journeys. Metros run on headways, not
@@ -69,11 +69,11 @@ enum MetroTools {
             case "metro_find_route":
                 return try await executeFindRoute(arguments: arguments, client: client, cache: cache)
             default:
-                return CallTool.Result(content: [.text(text: "Unknown tool: \(name)", annotations: nil, _meta: nil)], isError: true)
+                return CallTool.Result(content: [.text("Unknown tool: \(name)")], isError: true)
             }
         } catch {
             return CallTool.Result(
-                content: [.text(text: "Error in \(name): \(error.localizedDescription)", annotations: nil, _meta: nil)],
+                content: [.text("Error in \(name): \(error.localizedDescription)")],
                 isError: true
             )
         }

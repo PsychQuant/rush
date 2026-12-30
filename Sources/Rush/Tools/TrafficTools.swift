@@ -1,6 +1,6 @@
 // Sources/Rush/Tools/TrafficTools.swift
 import Foundation
-import MCP
+import CheMCPKit
 
 enum TrafficTools {
     static func defineTools() -> [Tool] {
@@ -69,11 +69,11 @@ enum TrafficTools {
             case "traffic_cctv":
                 return try await executeCCTV(arguments: arguments, client: client, cache: cache)
             default:
-                return CallTool.Result(content: [.text(text: "Unknown traffic tool: \(name)", annotations: nil, _meta: nil)], isError: true)
+                return CallTool.Result(content: [.text("Unknown traffic tool: \(name)")], isError: true)
             }
         } catch {
             return CallTool.Result(
-                content: [.text(text: "Error in \(name): \(error.localizedDescription)", annotations: nil, _meta: nil)],
+                content: [.text("Error in \(name): \(error.localizedDescription)")],
                 isError: true
             )
         }

@@ -1,6 +1,6 @@
 // Sources/Rush/Tools/RailTools.swift
 import Foundation
-import MCP
+import CheMCPKit
 
 enum RailTools {
     // MARK: - Pure business logic (testable without a server)
@@ -183,11 +183,11 @@ enum RailTools {
             case "rail_route":
                 return try await executeRoute(arguments: arguments, client: client, cache: cache)
             default:
-                return CallTool.Result(content: [.text(text: "Unknown tool: \(name)", annotations: nil, _meta: nil)], isError: true)
+                return CallTool.Result(content: [.text("Unknown tool: \(name)")], isError: true)
             }
         } catch {
             return CallTool.Result(
-                content: [.text(text: "Error in \(name): \(error.localizedDescription)", annotations: nil, _meta: nil)],
+                content: [.text("Error in \(name): \(error.localizedDescription)")],
                 isError: true
             )
         }
@@ -226,7 +226,7 @@ enum RailTools {
         )
 
         let text = String(data: data, encoding: .utf8) ?? "{}"
-        return CallTool.Result(content: [.text(text: text, annotations: nil, _meta: nil)])
+        return CallTool.Result(content: [.text(text)])
     }
 
     private static func executeStatusTrain(arguments: [String: Value], client: TDXClient, cache: Cache) async throws -> CallTool.Result {
@@ -251,7 +251,7 @@ enum RailTools {
             cache: cache
         )
         let text = String(data: data, encoding: .utf8) ?? "{}"
-        return CallTool.Result(content: [.text(text: text, annotations: nil, _meta: nil)])
+        return CallTool.Result(content: [.text(text)])
     }
 
     private static func executeStatusStation(arguments: [String: Value], client: TDXClient, cache: Cache) async throws -> CallTool.Result {
@@ -279,7 +279,7 @@ enum RailTools {
             cache: cache
         )
         let text = String(data: data, encoding: .utf8) ?? "{}"
-        return CallTool.Result(content: [.text(text: text, annotations: nil, _meta: nil)])
+        return CallTool.Result(content: [.text(text)])
     }
 
     private static func executeSearchStations(arguments: [String: Value], client: TDXClient, cache: Cache) async throws -> CallTool.Result {

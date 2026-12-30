@@ -1,18 +1,18 @@
 import XCTest
-import MCP
+import CheMCPKit
 @testable import Rush
 
 final class ToolRegistryTests: XCTestCase {
     func testRegisterAccumulatesTools() async {
         let registry = ToolRegistry()
-        let toolA = Tool(name: "a", description: "", inputSchema: .object([:]), annotations: nil)
-        let toolB = Tool(name: "b", description: "", inputSchema: .object([:]), annotations: nil)
+        let toolA = Tool(name: "a", description: "", inputSchema: .object([:]))
+        let toolB = Tool(name: "b", description: "", inputSchema: .object([:]))
 
         await registry.register(tools: [toolA]) { _, _ in
-            CallTool.Result(content: [.text(text: "a", annotations: nil, _meta: nil)])
+            CallTool.Result(content: [.text("a")])
         }
         await registry.register(tools: [toolB]) { _, _ in
-            CallTool.Result(content: [.text(text: "b", annotations: nil, _meta: nil)])
+            CallTool.Result(content: [.text("b")])
         }
 
         let count = await registry.count()
@@ -24,11 +24,11 @@ final class ToolRegistryTests: XCTestCase {
     func testHandleCallRoutesByName() async {
         let registry = ToolRegistry()
         let tools = [
-            Tool(name: "echo", description: "", inputSchema: .object([:]), annotations: nil),
-            Tool(name: "ping", description: "", inputSchema: .object([:]), annotations: nil)
+            Tool(name: "echo", description: "", inputSchema: .object([:])),
+            Tool(name: "ping", description: "", inputSchema: .object([:]))
         ]
         await registry.register(tools: tools) { name, _ in
-            CallTool.Result(content: [.text(text: name, annotations: nil, _meta: nil)])
+            CallTool.Result(content: [.text(name)])
         }
 
         let echoResult = await registry.handleCall(name: "echo", arguments: [:])
@@ -39,7 +39,7 @@ final class ToolRegistryTests: XCTestCase {
 
     func testHandleCallUnknownToolReturnsError() async {
         let registry = ToolRegistry()
-        await registry.register(tools: [Tool(name: "known", description: "", inputSchema: .object([:]), annotations: nil)]) { _, _ in
+        await registry.register(tools: [Tool(name: "known", description: "", inputSchema: .object([:]))]) { _, _ in
             CallTool.Result(content: [])
         }
 
